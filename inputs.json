@@ -1,0 +1,110 @@
+{
+  "fleet": [
+    {
+      "id": "v1",
+      "unit": "O",
+      "type": "legacy",
+      "boot": "a",
+      "section": "top",
+      "kwh": [
+        4,
+        8
+      ],
+      "at": 9
+    },
+    {
+      "id": "v2",
+      "unit": "N",
+      "type": "tagged",
+      "boot": "b",
+      "section": "mid",
+      "kwh": [
+        8,
+        9
+      ],
+      "aux": 2,
+      "at": 13
+    },
+    {
+      "id": "v0",
+      "unit": "O",
+      "type": "legacy",
+      "boot": "a",
+      "section": "base",
+      "kwh": [
+        8,
+        12
+      ],
+      "at": 5
+    }
+  ],
+  "route": [
+    {
+      "id": "ridge",
+      "reserve": 7,
+      "handoff": "mid"
+    },
+    {
+      "id": "loop",
+      "reserve": 3,
+      "handoff": "base"
+    }
+  ],
+  "guide": [
+    {
+      "id": "g1",
+      "kind": "accepted",
+      "group": "G",
+      "unit": "O",
+      "path": "ridge"
+    },
+    {
+      "id": "g2",
+      "kind": "arrived",
+      "group": "G",
+      "point": "mid"
+    },
+    {
+      "id": "g3",
+      "kind": "request",
+      "group": "H",
+      "path": "loop"
+    }
+  ],
+  "hitch": [
+    {
+      "id": "hr1",
+      "kind": "offered",
+      "unit": "N",
+      "at": 14
+    },
+    {
+      "id": "hr2",
+      "kind": "attached",
+      "unit": "N",
+      "takes": "O",
+      "at": 17
+    },
+    {
+      "id": "hr3",
+      "kind": "returned",
+      "unit": "N",
+      "takes": "O",
+      "at": 23
+    }
+  ],
+  "parking": [
+    {
+      "id": "s1",
+      "unit": "O",
+      "kind": "not-verified",
+      "at": 20
+    },
+    {
+      "id": "s2",
+      "unit": "O",
+      "kind": "stored",
+      "at": 24
+    }
+  ]
+}
