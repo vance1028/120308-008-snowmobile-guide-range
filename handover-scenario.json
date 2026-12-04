@@ -1,0 +1,120 @@
+{
+  "contracts": {
+    "rescueWindow": [
+      31,
+      39
+    ],
+    "releaseAfterArrival": true,
+    "tow": "T1",
+    "vehicles": [
+      "V1",
+      "V2"
+    ],
+    "party-A": {
+      "accepted": "return-from-platform",
+      "mayUseTransfer": true
+    },
+    "party-B": {
+      "accepted": "start-before-35",
+      "mayDelay": true
+    }
+  },
+  "before": [
+    {
+      "at": 24,
+      "kind": "party-arrived-mid-route",
+      "object": "V1",
+      "subject": "party-A"
+    },
+    {
+      "at": 28,
+      "kind": "return-capability-uncertain",
+      "object": "V1",
+      "subject": "party-A"
+    },
+    {
+      "at": 30,
+      "kind": "transfer-platform-proven",
+      "object": "route-2",
+      "subject": "party-A"
+    },
+    {
+      "at": 31,
+      "kind": "tow-actually-available",
+      "object": "T1",
+      "subject": "base"
+    },
+    {
+      "at": 31,
+      "kind": "next-party-present",
+      "object": "V2",
+      "subject": "party-B"
+    }
+  ],
+  "branches": [
+    [
+      {
+        "at": 31,
+        "kind": "tow-accepted",
+        "object": "T1",
+        "subject": "party-A"
+      },
+      {
+        "at": 33,
+        "kind": "hitch-attached",
+        "object": "T1",
+        "subject": "V1"
+      },
+      {
+        "at": 34,
+        "kind": "ride-later-accepted",
+        "object": "V2",
+        "subject": "party-B"
+      },
+      {
+        "at": 37,
+        "kind": "safe-return-confirmed",
+        "object": "V1",
+        "subject": "party-A"
+      },
+      {
+        "at": 39,
+        "kind": "tow-returned",
+        "object": "T1",
+        "subject": "base"
+      }
+    ],
+    [
+      {
+        "at": 31,
+        "kind": "transfer-accepted",
+        "object": "V2",
+        "subject": "party-A"
+      },
+      {
+        "at": 33,
+        "kind": "transfer-arrived",
+        "object": "V2",
+        "subject": "party-A"
+      },
+      {
+        "at": 34,
+        "kind": "tow-accepted",
+        "object": "T1",
+        "subject": "party-B"
+      },
+      {
+        "at": 34,
+        "kind": "party-actually-taken",
+        "object": "V2",
+        "subject": "party-A"
+      },
+      {
+        "at": 39,
+        "kind": "vehicle-available",
+        "object": "V1",
+        "subject": "base"
+      }
+    ]
+  ]
+}
