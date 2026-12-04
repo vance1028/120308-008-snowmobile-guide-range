@@ -52,69 +52,179 @@
     }
   ],
   "branches": [
+    {
+      "observed": [
+        [
+          31,
+          "A-tow-route-accepted",
+          "A",
+          "V1+T1"
+        ],
+        [
+          32,
+          "B-signed-late-start",
+          "B",
+          "V3",
+          [
+            40,
+            44
+          ]
+        ],
+        [
+          33,
+          "T1-physical-hitch",
+          "guide",
+          "V1"
+        ],
+        [
+          37,
+          "A-actual-return",
+          "guide",
+          "A"
+        ],
+        [
+          39,
+          "T1-physical-release",
+          "dispatch",
+          "T1"
+        ],
+        [
+          40,
+          "B-picks-V3-and-T1",
+          "B",
+          "V3+T1"
+        ],
+        [
+          40,
+          "B-actual-start",
+          "guide",
+          "B"
+        ]
+      ],
+      "expected": "保 A 原路时 T1 正在拖回到实际归还，B 不能按原约出发，改约后实领出发。"
+    },
+    {
+      "observed": [
+        [
+          32,
+          "A-transfer-accepted",
+          "A",
+          "V2"
+        ],
+        [
+          34,
+          "A-actually-taken",
+          "V2",
+          "A"
+        ],
+        [
+          34,
+          "witnessed-parked-V1",
+          "guide",
+          "V1"
+        ],
+        [
+          34,
+          "B-actual-pickup-after-release-check",
+          "B",
+          "V3+T1"
+        ],
+        [
+          34,
+          "B-actual-start",
+          "guide",
+          "B"
+        ],
+        [
+          37,
+          "A-actual-transfer-drop",
+          "V2",
+          "A"
+        ],
+        [
+          41,
+          "actual-parked-V1-recovery",
+          "guide",
+          "V1+T2"
+        ]
+      ],
+      "expected": "A 已接走且 V1 有停放证明，T1 可让 B 原约实办，原车以后由独立 T2 回收；补报不改变当下可出发范围。"
+    }
+  ],
+  "sharedOperationalFacts": {
+    "A": {
+      "originalVehicle": "V1",
+      "reliableTransfer": "V2",
+      "safeParkingSeparatesHold": true,
+      "portableReturnCapableLater": "T2 after 41"
+    },
+    "B": {
+      "exclusiveCombination": [
+        "V3",
+        "T1"
+      ],
+      "before35": true,
+      "canRebook": [
+        40,
+        44
+      ]
+    },
+    "T1": {
+      "quantity": 1,
+      "oldRouteTowingOccupiesUntil": 39,
+      "needsActualHandoff": true
+    },
+    "V2": {
+      "canOnlyRunTransfer": true,
+      "cannotTakeB": true
+    }
+  },
+  "commonFollowup": [
     [
-      {
-        "at": 31,
-        "kind": "tow-accepted",
-        "object": "T1",
-        "subject": "party-A"
-      },
-      {
-        "at": 33,
-        "kind": "hitch-attached",
-        "object": "T1",
-        "subject": "V1"
-      },
-      {
-        "at": 34,
-        "kind": "ride-later-accepted",
-        "object": "V2",
-        "subject": "party-B"
-      },
-      {
-        "at": 37,
-        "kind": "safe-return-confirmed",
-        "object": "V1",
-        "subject": "party-A"
-      },
-      {
-        "at": 39,
-        "kind": "tow-returned",
-        "object": "T1",
-        "subject": "base"
-      }
+      31,
+      "B-requests-coupled-start",
+      "B",
+      "V3+T1"
     ],
     [
+      33,
+      "V2-at-transfer-point",
+      "guide",
+      "V2"
+    ],
+    [
+      34,
+      "check-existing-booking",
+      "B",
+      "dispatch"
+    ],
+    [
+      39,
+      "T1-return-window",
+      "dispatch",
+      "T1"
+    ],
+    [
+      40,
+      "late-B-arrival",
+      "B",
+      "V3"
+    ],
+    [
+      41,
+      "portable-tow-available",
+      "guide",
+      "T2"
+    ],
+    [
+      42,
+      "old-stop-report-arrives",
+      "V1",
+      "A",
       {
-        "at": 31,
-        "kind": "transfer-accepted",
-        "object": "V2",
-        "subject": "party-A"
-      },
-      {
-        "at": 33,
-        "kind": "transfer-arrived",
-        "object": "V2",
-        "subject": "party-A"
-      },
-      {
-        "at": 34,
-        "kind": "tow-accepted",
-        "object": "T1",
-        "subject": "party-B"
-      },
-      {
-        "at": 34,
-        "kind": "party-actually-taken",
-        "object": "V2",
-        "subject": "party-A"
-      },
-      {
-        "at": 39,
-        "kind": "vehicle-available",
-        "object": "V1",
-        "subject": "base"
+        "observedAt": 28
       }
     ]
-  ]
+  ],
+  "sampleFormat": "每组分别重放共同前序和 commonFollowup，observed 是该次现场、实物或电子签收凭据。数组依次为时间、动作、来源、对象和可选凭据。"
 }
